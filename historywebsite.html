@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WW1 Objectors</title>
+    <style>
+        /* High-end editorial typography: Libre Baskerville for headings, Inter for body */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --bg-page: #FCFCFA;       /* Very soft, clean off-white */
+            --text-main: #2A2A2A;     /* Soft black for optimal reading */
+            --text-muted: #6B6B6B;    /* Gray for captions and secondary text */
+            --border-line: #E5E5E5;   /* Subtle divider lines */
+            --accent: #1D3557;        /* Professional navy blue */
+            
+            --font-head: 'Libre Baskerville', serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.8;
+            font-size: 1.125rem;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 
+           The Grid: 
+           A sticky left sidebar + a spacious right content column 
+        */
+        .layout-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 40px;
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        /* --- Left Sidebar (Table of Contents) --- */
+        .sidebar {
+            position: sticky;
+            top: 80px; /* Sticks to the top as you scroll */
+            border-right: 1px solid var(--border-line);
+            padding-right: 20px;
+        }
+
+        .sidebar-title {
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-family: var(--font-head);
+            font-size: 1.05rem;
+            transition: color 0.2s ease, padding-left 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+            padding-left: 5px; /* Subtle indent on hover */
+        }
+
+        /* --- Main Content Column --- */
+        .content {
+            max-width: 800px; /* Constrains text width for perfect readability */
+        }
+
+        header {
+            margin-bottom: 60px;
+            padding-bottom: 40px;
+            border-bottom: 2px solid var(--text-main);
+        }
+
+        h1 {
+            font-family: var(--font-head);
+            font-size: 3rem;
+            line-height: 1.2;
+            color: var(--text-main);
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .intro {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        /* --- Article Sections --- */
+        section {
+            margin-bottom: 80px;
+        }
+
+        h2 {
+            font-family: var(--font-head);
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-line);
+        }
+
+        p {
+            margin-bottom: 20px;
+            text-align: justify;
+            font-weight: 300;
+        }
+
+        /* Clean, Gallery-Style Images */
+        figure {
+            margin: 0 0 40px 0;
+            width: 100%;
+        }
+
+        figure img {
+            width: 100%;
+            height: 450px; /* Uniform height for all images */
+            object-fit: cover; /* Crops nicely without stretching */
+            border-radius: 4px;
+            display: block;
+        }
+
+        figcaption {
+            margin-top: 12px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border-left: 3px solid var(--border-line);
+            padding-left: 15px;
+            font-style: italic;
+        }
+
+        /* --- Responsive Adjustments --- */
+        @media (max-width: 900px) {
+            .layout-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 40px 20px;
+            }
+            .sidebar {
+                position: relative;
+                top: 0;
+                border-right: none;
+                border-bottom: 1px solid var(--border-line);
+                padding-right: 0;
+                padding-bottom: 20px;
+            }
+            .nav-links {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+            figure img {
+                height: 300px;
+            }
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="layout-grid">
+        
+        <!-- Left Sidebar / Table of Contents -->
+        <aside class="sidebar">
+            <div class="sidebar-title">Contents</div>
+            <nav class="nav-links">
+                <a href="#alternativists">Alternativists</a>
+                <a href="#deserters">Deserters</a>
+                <a href="#absolutists">Absolutists</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            
+            <header>
+                <h1>What about the men who didn’t want to fight in WW1?</h1>
+                <p class="intro">Men who refused to fight could be classified into 3 distinct groups:</p>
+            </header>
+
+            <!-- Section: Alternativists -->
+            <section id="alternativists">
+                <h2>Alternativists</h2>
+                <figure>
+                    <img src="https://www.menwhosaidno.org/context/images/ncc_aldershot.jpg" alt="Non-Combatant Corps">
+                    <figcaption>Members of the Non-Combatant Corps</figcaption>
+                </figure>
+                <p>those who refuse to fight or engage in violence were usually sent to work on non combatant roles such as work in munition factories or other sorts of community service</p>
+            </section>
+
+            <!-- Section: Deserters -->
+            <section id="deserters">
+                <h2>Deserters</h2>
+                <figure>
+                    <img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcTB6DZdcIfoAOfcTSUwEQh7bwV87cdQeT_pEU_IqpfeQxiG20s986ZS9zlu_M0F-PbmbEnPb2kYma0Haw0" alt="Shot at Dawn Memorial">
+                    <figcaption>The Shot at Dawn Memorial</figcaption>
+                </figure>
+                <p>those who enlisted in the army but left for reasons such as trauma (PTSD, shell shock) or the horrors of warfare and the psychological impacts. They were called deserters. In most cases they were imprisoned and forced to do hard labour. Some got executed by firing squads executions which were usually carried out after sunrise hence the phrase ‘shot at dawn’ and the shot at dawn memorial which commemorates executed deserters. Others who managed to escape uncaught were forced to hide and usually got involved in shady businesses to survive without identification.</p>
+            </section>
+
+            <!-- Section: Absolutists -->
+            <section id="absolutists">
+                <h2>Absolutists</h2>
+                <figure>
+                    <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcQlEy7vwS8Hzd7Y6lW5A90-Ma9oM72pocBKAHoIeKVVtFEO0BojWRUShBVarGlT-__JHDd-NAINHmvrG_k" alt="Conscientious Objectors">
+                    <figcaption>Conscientious Objectors Gathering</figcaption>
+                </figure>
+                <p>Those who refused to fight or contribute to the war in any way were called absolutists. These faced harsh punishments and occasionally forcibly brought to the fronts and tied to posts. Although most were sent to prison to do hard labour such as sewing mail bags or breaking stone. Some faced the firing squad. After the war they also faced severe blacklisting and were largely rejected in the community. Many employers refused to employ people who didnt participate in the war</p>
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
